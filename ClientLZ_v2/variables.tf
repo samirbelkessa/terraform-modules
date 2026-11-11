@@ -162,6 +162,12 @@ variable "deploy_policy_exemptions" {
   default     = false
 }
 
+variable "deploy_resource_locks" {
+  description = "Deploy CanNotDelete management locks on resource groups (recommended for production environments). Set to false before running terraform destroy."
+  type        = bool
+  default     = false
+}
+
 variable "deploy_shared_firewall_app_rules" {
   description = "Deploy shared application firewall rules. Set true for ONLY ONE environment per client."
   type        = bool

@@ -260,3 +260,23 @@ module "spoke" {
 
 }
 
+resource "azurerm_management_lock" "additional" {
+  provider = azurerm.spoke
+
+  scope      = azurerm_resource_group.additional[each.key].id
+  notes      = "Managed by Terraform - prevents accidental deletion"
+  name       = "lock-${each.value.name}"
+  lock_level = "CanNotDelete"
+  for_each   = var.deploy_resource_locks ? var.additional_resource_groups : {}
+}
+
+resource "azurerm_management_lock" "uami" {
+  provider = azurerm.spoke
+
+  scope      = azurerm_resource_group.uami[0].id
+  notes      = "Managed by Terraform - prevents accidental deletion"
+  name       = "lock-${azurerm_resource_group.uami[0].name}"
+  lock_level = "CanNotDelete"
+  count      = var.deploy_resource_locks && var.deploy_managed_identity ? 1 : 0
+}
+
