@@ -31,6 +31,11 @@ resource "azurerm_storage_account" "this" {
 
   lifecycle {
     prevent_destroy = false
+    # Defender for Storage adds its data scanner as a resource access rule
+    # outside of Terraform; removing it would break the scanner.
+    ignore_changes = [
+      network_rules[0].private_link_access,
+    ]
   }
 
   dynamic "network_rules" {
